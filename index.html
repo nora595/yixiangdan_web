@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINSY 林氏 - 意向清单 WEB Demo</title>
+  <style>:root {
+  --primary: #005363;
+  --primary-dark: #003f4a;
+  --primary-soft: rgba(0, 83, 99, 0.1);
+  --text: #2b3136;
+  --muted: #8a959c;
+  --line: #e8edef;
+  --bg: #f5f7f8;
+  --card: #fff;
+  --danger: #e05c6a;
+  --danger-soft: #ffeded;
+  --danger-text: #ff4d4f;
+  --current-bg: #e8f4fd;
+  --current-text: #1890ff;
+  --footer-bg: #2d3439;
+  --footer-text: #b8c0c5;
+  --shadow: 0 8px 24px rgba(20, 45, 58, 0.08);
+  --container: 1280px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select { font: inherit; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Top bar */
+.topbar {
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  gap: 16px;
+}
+
+.topbar-left { flex-shrink: 0; }
+
+.topbar-right-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.service-info { opacity: 0.95; white-space: nowrap; }
+
+.user-greet { font-weight: 500; }
+.icon-exit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  opacity: 0.85;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.switch-wrap { position: relative; }
+.switch-btn {
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+.switch-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  color: var(--text);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  min-width: 100px;
+  z-index: 100;
+  overflow: hidden;
+}
+.switch-menu.open { display: block; }
+.switch-option {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.switch-option:hover, .switch-option.active { background: var(--primary-soft); }
+.sep { opacity: 0.6; }
+.guide { cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+
+/* Header */
+.header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  padding: 4px 10px 4px 0;
+  margin-right: 4px;
+}
+
+.brand-en {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.brand-cn {
+  font-size: 18px;
+  color: #2b3136;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex: 0 1 auto;
+  justify-content: flex-start;
+  margin-left: 0;
+}
+
+.nav-link {
+  position: relative;
+  padding: 8px 0;
+  color: #4a5560;
+  font-size: 15px;
+  transition: color 0.15s;
+}
+
+.nav-link:hover { color: var(--primary); }
+.nav-link.active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -20px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.nav-link .arrow { font-size: 10px; margin-left: 2px; }
+.nav-link .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  width: 220px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  padding: 8px 14px;
+  outline: none;
+  min-width: 0;
+}
+
+.search-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+}
+
+.search-box.small { width: 180px; }
+
+.main { min-height: calc(100vh - 200px); padding-bottom: 48px; }
+
+/* Buttons */
+.btn-primary {
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary.full { width: 100%; }
+.btn-primary.compact {
+  padding: 6px 18px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+.btn-outline {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  padding: 10px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 13px;
+}
+
+.link-btn:hover { text-decoration: underline; }
+.link-btn.danger { color: var(--danger); }
+
+/* Wishlist page */
+.page-wishlist { padding: 24px 0 48px; }
+
+.wishlist-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.wishlist-main {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 16px 20px 20px;
+}
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: nowrap;
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.filter-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: nowrap;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.dropdown-wrap { position: relative; }
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  min-width: 200px;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.dropdown-menu.open { display: block; }
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.dropdown-item:hover { background: var(--primary-soft); color: var(--primary); }
+
+.filter-row select {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 28px 6px 10px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238a959c'/%3E%3C/svg%3E") no-repeat right 10px center;
+  appearance: none;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Custom checkbox */
+.wl-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.wl-check input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.wl-check .check-box {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.wl-check input:checked + .check-box {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.wl-check input:checked + .check-box::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-top: -2px;
+}
+
+.wl-check input:disabled + .check-box {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Table */
+.wishlist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.wishlist-table th {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.wishlist-table td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.wishlist-table tbody tr:last-child td { border-bottom: none; }
+
+.item-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.mini-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #eef1f3;
+  border: 1px solid var(--line);
+}
+
+.item-code {
+  font-size: 13px;
+  color: var(--text);
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+.status-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  margin-top: 4px;
+  line-height: 18px;
+}
+
+.status-tag.current {
+  background: var(--current-bg);
+  color: var(--current-text);
+}
+
+.status-tag.disco {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.status-tag.pending-disco {
+  background: #fff1f0;
+  color: #ff7875;
+}
+
+.spec-col { font-size: 13px; line-height: 1.6; color: var(--text); }
+.spec-col span { color: var(--muted); }
+
+.price-col { line-height: 1.6; white-space: nowrap; }
+.price-col .label { color: var(--muted); }
+
+.cbm-col {
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stepper button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: #fafbfc;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepper button:hover { background: var(--primary-soft); color: var(--primary); }
+
+.stepper input {
+  width: 44px;
+  border: none;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  text-align: center;
+  outline: none;
+  height: 28px;
+  font-size: 13px;
+}
+
+.qty-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+.opt-cell { white-space: nowrap; }
+.opt-cell .link-btn + .link-btn { margin-left: 8px; }
+
+.invalid-row { opacity: 0.55; }
+
+/* Remark sub-rows */
+.remark-row td {
+  padding: 0 8px 14px 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.remark-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+
+.remark-input-wrap .remark-label {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.remark-input-wrap input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.remark-input-wrap .save-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.remark-box {
+  background: #f8f9fa;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.remark-box .remark-content { flex: 1; }
+.remark-box .remark-label-text { color: var(--text); font-weight: 500; }
+.remark-box .remark-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.remark-box .remark-actions button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 2px;
+  display: flex;
+}
+
+.reply-box {
+  background: #f8f9fa;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.reply-box .reply-label { color: var(--text); font-weight: 500; }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 24px;
+  padding-top: 8px;
+}
+
+.page-btn {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-btn:hover { border-color: var(--primary); color: var(--primary); }
+.page-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.page-btn.nav-arrow { color: var(--muted); }
+.page-ellipsis { padding: 0 6px; color: var(--muted); font-size: 13px; }
+
+/* Order summary sidebar */
+.order-summary {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 16px;
+  position: sticky;
+  top: 88px;
+}
+
+.order-summary h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.thumb-cell {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.thumb-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+.thumb-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+.more-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  aspect-ratio: 1;
+  cursor: pointer;
+  gap: 2px;
+}
+
+.summary-list { margin-bottom: 16px; }
+
+.summary-list div {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  font-size: 13px;
+}
+
+.summary-list dt { color: var(--muted); font-weight: 400; }
+.summary-list dd { color: var(--text); font-weight: 500; }
+.summary-list .red dd { color: var(--danger); }
+.summary-list .payable {
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px dashed var(--line);
+}
+.summary-list .payable dt { color: var(--text); font-weight: 600; }
+.summary-list .payable dd { font-size: 18px; font-weight: 700; }
+
+/* Exception modal */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.disco-modal {
+  background: #fff;
+  border-radius: 8px;
+  width: min(900px, 96vw);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.disco-modal-header {
+  position: relative;
+  padding: 28px 32px 20px;
+  background: linear-gradient(135deg, #e6f0f2 0%, #f4f8f9 40%, #fff 100%);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.disco-modal-header .modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  color: var(--muted);
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disco-modal-header .modal-close:hover { color: var(--text); }
+
+.disco-bell {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100px;
+  height: 100px;
+  opacity: 0.9;
+}
+
+.disco-modal-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.disco-modal-header p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+.disco-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 32px 16px;
+}
+
+.disco-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 12px;
+}
+
+.disco-section-head h4 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.disco-section-head .clear-all {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.disco-section-head .clear-all:hover { text-decoration: underline; }
+
+.disco-table-head {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 40px;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.disco-item-block {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.disco-item-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 40px;
+  gap: 12px;
+  align-items: start;
+}
+
+.disco-action-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disco-action-btn:hover { color: var(--primary); }
+
+.disco-rec {
+  margin-top: 12px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  padding: 10px 14px;
+}
+
+.disco-rec-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.disco-rec-items {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.disco-rec-items img {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.disco-modal-footer {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 32px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.disco-modal-footer .btn-primary {
+  min-width: 120px;
+  padding: 10px 32px;
+}
+
+/* Footer */
+.footer {
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  margin-top: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, 1fr);
+  gap: 32px;
+  padding: 48px 24px 32px;
+}
+
+.footer-logo .brand-en { color: var(--primary); }
+.footer-logo .brand-cn { color: var(--footer-text); }
+.footer-contact { font-weight: 600; color: #fff; margin: 16px 0 8px; }
+.globe { font-size: 20px; margin-top: 12px; }
+
+.footer-col h4 {
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.footer-col a:hover { color: var(--primary); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 24px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(43, 49, 54, 0.92);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 300;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 1024px) {
+  .wishlist-layout { grid-template-columns: 1fr; }
+  .order-summary { position: static; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .disco-bell { display: none; }
+  .toolbar-row { flex-wrap: wrap; }
+  .filter-row { margin-left: 0; width: 100%; justify-content: flex-end; }
+}
+
+@media (max-width: 768px) {
+  .header-inner { flex-wrap: wrap; gap: 12px; }
+  .main-nav { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; }
+  .toolbar-row { flex-direction: column; align-items: stretch; }
+  .action-bar, .filter-row { flex-wrap: wrap; width: 100%; }
+  .filter-row { justify-content: flex-start; }
+  .disco-item-row, .disco-table-head { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <div id="app"><noscript><p style="padding:24px;font-family:sans-serif;">Please enable JavaScript.</p></noscript></div>
+  <script>(function () {
+  const IMAGES = [
+    'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1617806117938-529d34949e8f?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1617103996701-966ffc08c9b0?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=120&h=120&fit=crop',
+    'https://images.unsplash.com/photo-1615529328331-f8917597711f?w=120&h=120&fit=crop',
+  ];
+
+  const REC_IMAGES = IMAGES.slice(0, 6);
+
+  const ITEM_CODE = 'G064-A-LSC25SF047688';
+  const UNIT_PRICE = 350;
+  const SPEC = { col: 'Vintage + Black', sz: '2.37m', mat: 'Oak' };
+
+  const WISHLIST_ITEMS = [
+    { id: 'w1', selected: true, remarkMode: 'edit', remarkText: '', reply: '' },
+    { id: 'w2', selected: true, remarkMode: 'display', remarkText: 'Display remark content here...', reply: '' },
+    { id: 'w3', selected: true, remarkMode: 'reply', remarkText: 'Display remark content here...', reply: 'Display reply content here...' },
+    { id: 'w4', selected: true, remarkMode: null, remarkText: '', reply: '' },
+    { id: 'w5', selected: true, remarkMode: null, remarkText: '', reply: '' },
+    { id: 'w6', selected: true, remarkMode: null, remarkText: '', reply: '' },
+  ].map((item, i) => ({
+    ...item,
+    item: ITEM_CODE,
+    image: IMAGES[i % IMAGES.length],
+    spec: SPEC,
+    up: UNIT_PRICE,
+    qty: 10,
+    moq: 5,
+    stock: 1000,
+    estDel: '7days',
+    status: 'Current',
+    cbm: 0.176,
+  }));
+
+  const DISCO_ITEMS = [
+    { id: 'd1', status: 'Pending Disco', action: 'delete' },
+    { id: 'd2', status: 'Disco', action: 'replace' },
+    { id: 'd3', status: 'Disco', action: 'delete' },
+  ].map((d, i) => ({
+    ...d,
+    item: ITEM_CODE,
+    image: IMAGES[i + 2],
+    spec: SPEC,
+    up: UNIT_PRICE,
+    qty: 10,
+  }));
+
+  const ORDER_SUMMARY = {
+    totalQty: 60,
+    totalVol: '10.553',
+    totalCbm: 10.553,
+    currency: 'USD',
+    totalAmount: 2095.4,
+    discount: 100,
+    payable: 1995.4,
+  };
+
+  const THUMB_BADGES = [5, null, 3, null, 8, null, 2, null, 5, null, 4, null];
+
+  const state = {
+    items: WISHLIST_ITEMS.map((w) => ({ ...w })),
+    page: 2,
+    modalOpen: false,
+    openDropdown: null,
+    locale: 'English',
+    currency: 'USD',
+    editingRemark: null,
+    itemSearch: '',
+    productStatus: '',
+  };
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  function fmt(n) {
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtCbm(n) {
+    return Number(n).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  }
+
+  function calcOrderSummary() {
+    const selected = state.items.filter((w) => w.selected && w.status === 'Current');
+    const totalQty = selected.reduce((s, w) => s + w.qty, 0);
+    const totalCbm = selected.reduce((s, w) => s + (w.cbm || 0) * w.qty, 0);
+    const totalAmount = selected.reduce((s, w) => s + w.up * w.qty, 0);
+    const discount = selected.length ? ORDER_SUMMARY.discount : 0;
+    return {
+      totalQty: totalQty || ORDER_SUMMARY.totalQty,
+      totalVol: ORDER_SUMMARY.totalVol,
+      totalCbm: totalCbm || Number(ORDER_SUMMARY.totalCbm),
+      currency: ORDER_SUMMARY.currency,
+      totalAmount: totalAmount || ORDER_SUMMARY.totalAmount,
+      discount,
+      payable: (totalAmount || ORDER_SUMMARY.totalAmount) - discount,
+    };
+  }
+
+  function showToast(msg) {
+    let el = $('#toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function iconSearch() {
+    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>`;
+  }
+
+  function iconTrash() {
+    return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>`;
+  }
+
+  function iconRefresh() {
+    return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M16 4v4h-4M8 20v-4h4"/></svg>`;
+  }
+
+  function iconEdit() {
+    return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+  }
+
+  function iconCheck() {
+    return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>`;
+  }
+
+  function iconBell() {
+    return `<svg class="disco-bell" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#006d7a"/>
+          <stop offset="100%" stop-color="#005363"/>
+        </linearGradient>
+        <filter id="bellGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="60" cy="105" rx="28" ry="6" fill="rgba(0,83,99,0.25)"/>
+      <path d="M60 18c-18 0-28 14-28 32v22l-8 12h72l-8-12V50c0-18-10-32-28-32z" fill="url(#bellGrad)" filter="url(#bellGlow)"/>
+      <circle cx="60" cy="88" r="6" fill="#fff" opacity="0.6"/>
+      <rect x="54" y="94" width="12" height="8" rx="4" fill="url(#bellGrad)"/>
+    </svg>`;
+  }
+
+  function miniImg(src, alt) {
+    return `<img class="mini-img" src="${src}" alt="${alt || 'product'}" loading="lazy" />`;
+  }
+
+  function renderTopbar() {
+    return `
+      <div class="topbar">
+        <div class="container topbar-inner">
+          <div class="topbar-left">
+            <span class="user-greet">Hi, Linsytest <span class="icon-exit" title="Logout">↗</span></span>
+          </div>
+          <div class="topbar-right-group">
+            <span class="service-info">Service call : 0757-81299039 &nbsp;|&nbsp; Service email : franchise@linsy.com</span>
+            <div class="topbar-tools">
+              <div class="switch-wrap">
+                <button class="switch-btn" data-dropdown="lang">${state.locale} ▾</button>
+                <div class="switch-menu ${state.openDropdown === 'lang' ? 'open' : ''}">
+                  <button class="switch-option ${state.locale === 'English' ? 'active' : ''}" data-set-lang="English">English</button>
+                  <button class="switch-option ${state.locale === '中文' ? 'active' : ''}" data-set-lang="中文">中文</button>
+                </div>
+              </div>
+              <span class="sep">|</span>
+              <div class="switch-wrap">
+                <button class="switch-btn" data-dropdown="currency">${state.currency} ▾</button>
+                <div class="switch-menu ${state.openDropdown === 'currency' ? 'open' : ''}">
+                  <button class="switch-option ${state.currency === 'USD' ? 'active' : ''}" data-set-currency="USD">USD</button>
+                  <button class="switch-option ${state.currency === 'CNY' ? 'active' : ''}" data-set-currency="CNY">CNY</button>
+                </div>
+              </div>
+              <span class="sep">|</span>
+              <span class="guide">📖 Guide</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function getWishlistBadgeText() {
+    if (state.modalOpen) return '99+';
+    const count = state.items.filter((w) => w.status === 'Current').length;
+    if (!count) return '';
+    return count > 99 ? '99+' : String(count);
+  }
+
+  function renderHeader() {
+    const badgeText = getWishlistBadgeText();
+    const badge = badgeText ? `<span class="badge">${badgeText}</span>` : '';
+    return `
+      <header class="header">
+        <div class="container header-inner">
+          <div class="brand brand-logo">
+            <span class="brand-en">LINSY</span><span class="brand-cn">林氏</span>
+          </div>
+          <nav class="main-nav">
+            <a href="#" class="nav-link">Home</a>
+            <a href="#" class="nav-link">Products <span class="arrow">▼</span></a>
+            <a href="#" class="nav-link active">Wishlist${badge}</a>
+            <a href="#" class="nav-link">PO</a>
+            <a href="#" class="nav-link">Account</a>
+          </nav>
+          <div class="search-box">
+            <input type="text" placeholder="search" />
+            <button type="button" class="search-btn" aria-label="Search">${iconSearch()}</button>
+          </div>
+        </div>
+      </header>`;
+  }
+
+  function renderFooter() {
+    return `
+      <footer class="footer">
+        <div class="container footer-grid">
+          <div class="footer-brand">
+            <div class="brand footer-logo"><span class="brand-en">LINSY</span><span class="brand-cn">林氏</span></div>
+            <div class="footer-contact">Contact Us</div>
+            <div>0757-81299039</div>
+            <div class="globe">🌐</div>
+          </div>
+          <div class="footer-col"><h4>About LINSY</h4><a>Brand Story</a><a>Why Choose Us</a><a>Company News</a><a>Contact Us</a></div>
+          <div class="footer-col"><h4>Investment Cooperation</h4><a>Apply to Be a Distributor</a><a>Global Outlets</a><a>Our Strengths</a></div>
+          <div class="footer-col"><h4>Service Support</h4><a>Warranty Service</a><a>Packaging Service</a><a>Delivery Service</a><a>VR Showroom</a><a>FAQS</a></div>
+          <div class="footer-col"><h4>Legal</h4><a>Terms & Conditions</a><a>Privacy Policy</a><a>Terms of Use</a><a>Dispute Resolution Process</a></div>
+        </div>
+        <div class="footer-bottom">FOSHAN LINSY HOME CO., LTD &nbsp;|&nbsp; 粤ICP备xxxxxxx号 &nbsp;|&nbsp; linsydirect.com</div>
+      </footer>`;
+  }
+
+  function renderRemarkSubRow(w) {
+    if (w.remarkMode === 'edit' || state.editingRemark === w.id) {
+      return `
+        <tr class="remark-row">
+          <td colspan="8">
+            <div class="remark-input-wrap">
+              <span class="remark-label">Add Remarks |</span>
+              <input type="text" placeholder="Please Enter" value="${w.remarkText || ''}" data-remark-input="${w.id}" />
+              <button class="save-btn" data-save-remark="${w.id}" title="Save">${iconCheck()}</button>
+            </div>
+          </td>
+        </tr>`;
+    }
+    if (w.remarkMode === 'display') {
+      return `
+        <tr class="remark-row">
+          <td colspan="8">
+            <div class="remark-box">
+              <div class="remark-content"><span class="remark-label-text">Remarks:</span> ${w.remarkText}</div>
+              <div class="remark-actions">
+                <button data-edit-remark="${w.id}" title="Edit">${iconEdit()}</button>
+                <button data-clear-remark="${w.id}" title="Delete">${iconTrash()}</button>
+              </div>
+            </div>
+          </td>
+        </tr>`;
+    }
+    if (w.remarkMode === 'reply') {
+      return `
+        <tr class="remark-row">
+          <td colspan="8">
+            <div class="reply-box"><span class="reply-label">Reply:</span> ${w.reply}</div>
+          </td>
+        </tr>`;
+    }
+    return '';
+  }
+
+  function renderWishlistRow(w) {
+    const tot = w.up * w.qty;
+    const lineCbm = (w.cbm || 0) * w.qty;
+    return `
+      <tr class="${w.status !== 'Current' ? 'invalid-row' : ''}">
+        <td>
+          <label class="wl-check">
+            <input type="checkbox" data-wl-check="${w.id}" ${w.selected ? 'checked' : ''} ${w.status !== 'Current' ? 'disabled' : ''} />
+            <span class="check-box"></span>
+          </label>
+        </td>
+        <td>
+          <div class="item-cell">
+            ${miniImg(w.image, w.item)}
+            <div>
+              <div class="item-code">${w.item}</div>
+              <span class="status-tag current">${w.status}</span>
+            </div>
+          </div>
+        </td>
+        <td class="spec-col">
+          <div><span>Col:</span> ${w.spec.col}</div>
+          <div><span>SZ:</span> ${w.spec.sz}</div>
+          <div><span>Mat:</span> ${w.spec.mat}</div>
+        </td>
+        <td class="price-col">
+          <div><span class="label">UP:</span> ${fmt(w.up)}</div>
+          <div><span class="label">Tot:</span> ${fmt(tot)}</div>
+        </td>
+        <td>${w.estDel}</td>
+        <td>
+          <div class="stepper">
+            <button data-wl-qty="${w.id}" data-delta="-1">−</button>
+            <input value="${w.qty}" data-wl-input="${w.id}" />
+            <button data-wl-qty="${w.id}" data-delta="1">+</button>
+          </div>
+          <div class="qty-hint">MOQ: ${w.moq} pcs | Stock: ${w.stock.toLocaleString()} pcs</div>
+        </td>
+        <td class="cbm-col">${fmtCbm(lineCbm)}m³</td>
+        <td class="opt-cell">
+          <button class="link-btn" data-add-remark="${w.id}">+ Remark</button>
+          <button class="link-btn danger" data-wl-del="${w.id}">Delete</button>
+        </td>
+      </tr>
+      ${renderRemarkSubRow(w)}`;
+  }
+
+  function renderPagination() {
+    const pages = [1, 2, 3, '...', 17];
+    return `
+      <div class="pagination">
+        <button class="page-btn nav-arrow" data-page="prev">‹</button>
+        ${pages.map((p) => {
+          if (p === '...') return `<span class="page-ellipsis">...</span>`;
+          return `<button class="page-btn ${state.page === p ? 'active' : ''}" data-page="${p}">${p}</button>`;
+        }).join('')}
+        <button class="page-btn nav-arrow" data-page="next">›</button>
+      </div>`;
+  }
+
+  function renderOrderSummary() {
+    const s = calcOrderSummary();
+    const thumbs = IMAGES.slice(0, 11).map((img, i) => {
+      const badge = THUMB_BADGES[i];
+      return `
+        <div class="thumb-cell">
+          ${miniImg(img, 'item')}
+          ${badge ? `<span class="thumb-badge">${badge}</span>` : ''}
+        </div>`;
+    }).join('');
+
+    return `
+      <aside class="order-summary">
+        <h3>Order Details</h3>
+        <div class="thumb-grid">
+          ${thumbs}
+          <div class="more-thumb">more<span>▼</span></div>
+        </div>
+        <dl class="summary-list">
+          <div><dt>Total Qty</dt><dd>${s.totalQty}Pcs</dd></div>
+          <div><dt>Total CBM</dt><dd>${fmtCbm(s.totalCbm)}m³</dd></div>
+          <div><dt>Currency</dt><dd>${s.currency}</dd></div>
+          <div><dt>sub Total</dt><dd>${fmt(s.totalAmount)}</dd></div>
+          <div class="red"><dt>Discount</dt><dd>-${fmt(s.discount)}</dd></div>
+          <div class="payable"><dt>Payable</dt><dd>${fmt(s.payable)}</dd></div>
+        </dl>
+        <button class="btn-primary full" data-action="buy-now">Buy Now (${s.totalQty})</button>
+      </aside>`;
+  }
+
+  function renderDiscoModal() {
+    if (!state.modalOpen) return '';
+
+    const rows = DISCO_ITEMS.map((d) => {
+      const tagClass = d.status === 'Pending Disco' ? 'pending-disco' : 'disco';
+      const actionIcon = d.action === 'replace' ? iconRefresh() : iconTrash();
+      return `
+        <div class="disco-item-block">
+          <div class="disco-item-row">
+            <div class="item-cell">
+              ${miniImg(d.image, d.item)}
+              <div>
+                <div class="item-code">${d.item}</div>
+                <span class="status-tag ${tagClass}">${d.status}</span>
+              </div>
+            </div>
+            <div class="spec-col">
+              <div><span>Col:</span> ${d.spec.col}</div>
+              <div><span>SZ:</span> ${d.spec.sz}</div>
+              <div><span>Mat:</span> ${d.spec.mat}</div>
+            </div>
+            <div class="price-col">
+              <div><span class="label">UP:</span> ${fmt(d.up)}</div>
+              <div><span class="label">Tot:</span> ${fmt(d.up * d.qty)}</div>
+            </div>
+            <button class="disco-action-btn" data-disco-action="${d.id}" title="${d.action}">${actionIcon}</button>
+          </div>
+          <div class="disco-rec">
+            <div class="disco-rec-label">Recommended For You</div>
+            <div class="disco-rec-items">
+              ${REC_IMAGES.map((img, i) => miniImg(img, `rec-${i}`)).join('')}
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="modal-mask" data-action="close-modal">
+        <div class="disco-modal" onclick="event.stopPropagation()">
+          <div class="disco-modal-header">
+            <button class="modal-close" data-action="close-modal">×</button>
+            ${iconBell()}
+            <h2>系统提醒</h2>
+            <p>检测到当前订单存在停产或预停产产品，请选择</p>
+          </div>
+          <div class="disco-modal-body">
+            <div class="disco-section-head">
+              <h4>Discontinued Products</h4>
+              <button class="clear-all" data-action="clear-all-disco">Clear All</button>
+            </div>
+            <div class="disco-table-head">
+              <span>Item</span>
+              <span>Specification</span>
+              <span>Price</span>
+              <span></span>
+            </div>
+            ${rows}
+          </div>
+          <div class="disco-modal-footer">
+            <button class="btn-ghost" data-action="close-modal">取消</button>
+            <button class="btn-primary" data-action="confirm-order">确定</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function render() {
+    const allChecked = state.items.every((w) => w.selected);
+    $('#app').innerHTML = `
+      ${renderTopbar()}
+      ${renderHeader()}
+      <main class="main">
+        <div class="container page-wishlist">
+          <div class="wishlist-layout">
+            <div class="wishlist-main">
+              <div class="toolbar-row">
+                <div class="action-bar">
+                  <button class="btn-outline" data-wl="delete-selected">Delete</button>
+                  <button class="btn-outline">Inquiry</button>
+                  <button class="btn-outline" data-wl="clear-invalid">Clear Invalid</button>
+                  <div class="dropdown-wrap">
+                    <button class="btn-outline" data-dropdown="add-item">Add Item ▾</button>
+                    <div class="dropdown-menu ${state.openDropdown === 'add-item' ? 'open' : ''}">
+                      <button class="dropdown-item" data-add-type="customized">add customized product</button>
+                      <button class="dropdown-item" data-add-type="stock">add stock item</button>
+                    </div>
+                  </div>
+                  <button class="btn-outline">Import</button>
+                  <button class="btn-outline">Export</button>
+                </div>
+                <div class="filter-row">
+                  <select data-filter-status>
+                    <option value="" ${state.productStatus === '' ? 'selected' : ''}>Products Status</option>
+                    <option value="Current" ${state.productStatus === 'Current' ? 'selected' : ''}>Current</option>
+                    <option value="Invalid" ${state.productStatus === 'Invalid' ? 'selected' : ''}>Invalid</option>
+                    <option value="Pending Disco" ${state.productStatus === 'Pending Disco' ? 'selected' : ''}>Pending Disco</option>
+                  </select>
+                  <div class="search-box small">
+                    <input placeholder="Item" value="${state.itemSearch}" data-item-search />
+                    <button type="button" class="search-btn" data-action="search-item" aria-label="Search">${iconSearch()}</button>
+                  </div>
+                  <button class="btn-primary compact" data-action="create-po">创建PO</button>
+                  <button class="btn-primary compact" data-action="search-item">查询</button>
+                </div>
+              </div>
+              <table class="wishlist-table">
+                <thead>
+                  <tr>
+                    <th>
+                      <label class="wl-check">
+                        <input type="checkbox" data-wl-check-all ${allChecked ? 'checked' : ''} />
+                        <span class="check-box"></span>
+                      </label>
+                    </th>
+                    <th>Item</th>
+                    <th>Specification</th>
+                    <th>Price</th>
+                    <th>Est. Del</th>
+                    <th>Qty</th>
+                    <th>Total CBM</th>
+                    <th>Operation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.items.map(renderWishlistRow).join('')}
+                </tbody>
+              </table>
+              ${renderPagination()}
+            </div>
+            ${renderOrderSummary()}
+          </div>
+        </div>
+      </main>
+      ${renderFooter()}
+      ${renderDiscoModal()}
+    `;
+    bindEvents();
+  }
+
+  function bindEvents() {
+    document.addEventListener('click', onDocClick, { once: true });
+
+    $$('[data-dropdown]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.dataset.dropdown;
+        state.openDropdown = state.openDropdown === key ? null : key;
+        render();
+      });
+    });
+
+    $$('[data-set-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.locale = btn.dataset.setLang;
+        state.openDropdown = null;
+        render();
+      });
+    });
+
+    $$('[data-set-currency]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.currency = btn.dataset.setCurrency;
+        state.openDropdown = null;
+        render();
+      });
+    });
+
+    const statusFilter = $('[data-filter-status]');
+    if (statusFilter) {
+      statusFilter.addEventListener('change', () => {
+        state.productStatus = statusFilter.value;
+      });
+    }
+
+    const itemSearchInput = $('[data-item-search]');
+    if (itemSearchInput) {
+      itemSearchInput.addEventListener('input', () => {
+        state.itemSearch = itemSearchInput.value;
+      });
+      itemSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          showToast('查询完成');
+        }
+      });
+    }
+
+    $$('[data-action="search-item"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (itemSearchInput) state.itemSearch = itemSearchInput.value;
+        showToast('查询完成');
+      });
+    });
+
+    const createPo = $('[data-action="create-po"]');
+    if (createPo) {
+      createPo.addEventListener('click', () => {
+        showToast('创建PO');
+      });
+    }
+
+    $$('[data-add-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.openDropdown = null;
+        const label = btn.dataset.addType === 'customized' ? 'add customized product' : 'add stock item';
+        showToast(`Opening: ${label}`);
+        render();
+      });
+    });
+
+    const checkAll = $('[data-wl-check-all]');
+    if (checkAll) {
+      checkAll.addEventListener('change', () => {
+        state.items.forEach((w) => { if (w.status === 'Current') w.selected = checkAll.checked; });
+        render();
+      });
+    }
+
+    $$('[data-wl-check]').forEach((el) => {
+      el.addEventListener('change', () => {
+        const item = state.items.find((w) => w.id === el.dataset.wlCheck);
+        if (item) item.selected = el.checked;
+        render();
+      });
+    });
+
+    $$('[data-wl-qty]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = state.items.find((w) => w.id === btn.dataset.wlQty);
+        if (!item) return;
+        const delta = Number(btn.dataset.delta);
+        item.qty = Math.max(item.moq, item.qty + delta);
+        render();
+      });
+    });
+
+    $$('[data-wl-input]').forEach((input) => {
+      input.addEventListener('change', () => {
+        const item = state.items.find((w) => w.id === input.dataset.wlInput);
+        if (!item) return;
+        const val = parseInt(input.value, 10);
+        item.qty = Number.isFinite(val) && val >= item.moq ? val : item.moq;
+        render();
+      });
+    });
+
+    $$('[data-wl-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.items = state.items.filter((w) => w.id !== btn.dataset.wlDel);
+        showToast('Item removed');
+        render();
+      });
+    });
+
+    $$('[data-add-remark]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = state.items.find((w) => w.id === btn.dataset.addRemark);
+        if (item) {
+          item.remarkMode = 'edit';
+          state.editingRemark = item.id;
+        }
+        render();
+      });
+    });
+
+    $$('[data-edit-remark]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.editingRemark = btn.dataset.editRemark;
+        render();
+      });
+    });
+
+    $$('[data-clear-remark]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = state.items.find((w) => w.id === btn.dataset.clearRemark);
+        if (item) {
+          item.remarkMode = null;
+          item.remarkText = '';
+        }
+        render();
+      });
+    });
+
+    $$('[data-save-remark]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = state.items.find((w) => w.id === btn.dataset.saveRemark);
+        const input = $(`[data-remark-input="${btn.dataset.saveRemark}"]`);
+        if (item && input) {
+          item.remarkText = input.value || 'Display remark content here...';
+          item.remarkMode = 'display';
+          state.editingRemark = null;
+        }
+        showToast('Remark saved');
+        render();
+      });
+    });
+
+    $$('[data-remark-input]').forEach((input) => {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const item = state.items.find((w) => w.id === input.dataset.remarkInput);
+          if (item) {
+            item.remarkText = input.value || 'Display remark content here...';
+            item.remarkMode = 'display';
+            state.editingRemark = null;
+            showToast('Remark saved');
+            render();
+          }
+        }
+      });
+    });
+
+    const deleteSelected = $('[data-wl="delete-selected"]');
+    if (deleteSelected) {
+      deleteSelected.addEventListener('click', () => {
+        const before = state.items.length;
+        state.items = state.items.filter((w) => !w.selected);
+        if (state.items.length < before) showToast('Selected items deleted');
+        render();
+      });
+    }
+
+    const clearInvalid = $('[data-wl="clear-invalid"]');
+    if (clearInvalid) {
+      clearInvalid.addEventListener('click', () => {
+        state.items = state.items.filter((w) => w.status === 'Current');
+        showToast('Invalid items cleared');
+        render();
+      });
+    }
+
+    $$('[data-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.page;
+        if (p === 'prev' && state.page > 1) state.page -= 1;
+        else if (p === 'next' && state.page < 17) state.page += 1;
+        else if (!isNaN(Number(p))) state.page = Number(p);
+        render();
+      });
+    });
+
+    const buyNow = $('[data-action="buy-now"]');
+    if (buyNow) {
+      buyNow.addEventListener('click', () => {
+        state.modalOpen = true;
+        location.hash = 'modal';
+        render();
+      });
+    }
+
+    $$('[data-action="close-modal"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.modalOpen = false;
+        if (location.hash === '#modal') history.replaceState(null, '', location.pathname);
+        render();
+      });
+    });
+
+    const confirmOrder = $('[data-action="confirm-order"]');
+    if (confirmOrder) {
+      confirmOrder.addEventListener('click', () => {
+        state.modalOpen = false;
+        if (location.hash === '#modal') history.replaceState(null, '', location.pathname);
+        showToast('Order confirmed — proceeding to checkout');
+        render();
+      });
+    }
+
+    const clearAllDisco = $('[data-action="clear-all-disco"]');
+    if (clearAllDisco) {
+      clearAllDisco.addEventListener('click', () => {
+        showToast('All discontinued products cleared');
+        state.modalOpen = false;
+        if (location.hash === '#modal') history.replaceState(null, '', location.pathname);
+        render();
+      });
+    }
+
+    $$('[data-disco-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        showToast(btn.title === 'replace' ? 'Replacement product selected' : 'Discontinued item removed');
+      });
+    });
+  }
+
+  function onDocClick() {
+    if (state.openDropdown) {
+      state.openDropdown = null;
+      render();
+    }
+  }
+
+  if (location.hash === '#modal') state.modalOpen = true;
+  window.addEventListener('hashchange', () => {
+    state.modalOpen = location.hash === '#modal';
+    render();
+  });
+  function boot() {
+    const rootEl = document.getElementById('app');
+    if (!rootEl) return;
+    try { render(); }
+    catch (err) {
+      rootEl.innerHTML = '<pre style="padding:24px;color:#c0392b;white-space:pre-wrap;font:14px/1.5 sans-serif;">Demo failed:\n' + err.message + '</pre>';
+      console.error(err);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();</script>
+</body>
+</html>
